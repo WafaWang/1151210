@@ -1,253 +1,758 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4f1e9">
-  <title>Wafa Wang｜個人名片</title>
-  <style>
-    :root {
-      --paper: #f4f1e9;
-      --card: #fbfaf6;
-      --ink: #34352f;
-      --muted: #77776d;
-      --line: #dedbd1;
-      --accent: #8b927d;
-      --accent-dark: #626b56;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      padding: 36px 18px;
-      display: grid;
-      place-items: center;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-    }
-    .card {
-      width: min(100%, 720px);
-      background: var(--card);
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 36px rgba(65, 60, 45, .06);
-    }
-    .inner { padding: clamp(28px, 6vw, 58px); }
-    .brand {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .2em;
-    }
-    .brand-mark {
-      display: inline-grid;
-      place-items: center;
-      width: 27px;
-      height: 27px;
-      background: #a34c3e;
-      color: #fffaf1;
-      font-family: Georgia, serif;
-      font-size: 14px;
-      letter-spacing: 0;
-    }
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      padding: 42px 0 34px;
-    }
-    .portrait {
-      width: 112px;
-      height: 112px;
-      flex: 0 0 112px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: #e8e5da;
-      color: var(--accent-dark);
-      font-family: Georgia, serif;
-      font-size: 34px;
-      letter-spacing: -.06em;
-    }
-    .eyebrow {
-      margin: 0 0 10px;
-      color: var(--accent-dark);
-      font-size: 11px;
-      letter-spacing: .2em;
-    }
-    h1 {
-      margin: 0;
-      font-family: Georgia, "Noto Serif TC", "Songti TC", serif;
-      font-size: clamp(34px, 7vw, 48px);
-      font-weight: 400;
-      letter-spacing: .025em;
-    }
-    .role {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 13px;
-      letter-spacing: .08em;
-    }
-    .intro {
-      max-width: 570px;
-      margin: 0;
-      color: #626258;
-      font-size: 14px;
-      line-height: 2.1;
-      letter-spacing: .035em;
-    }
-    .section {
-      margin-top: 36px;
-      padding-top: 23px;
-      border-top: 1px solid var(--line);
-    }
-    .section-heading {
-      margin: 0 0 17px;
-      color: var(--accent-dark);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: .2em;
-    }
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-    .skill {
-      padding: 8px 13px;
-      border: 1px solid var(--line);
-      color: #66675e;
-      font-size: 12px;
-      letter-spacing: .04em;
-    }
-    .contacts {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0 28px;
-    }
-    .contact {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-      padding: 14px 0;
-      border-bottom: 1px solid #e9e6de;
-      color: inherit;
-      text-decoration: none;
-    }
-    .contact-symbol {
-      width: 30px;
-      height: 30px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      color: var(--accent-dark);
-      font-family: Georgia, serif;
-      font-size: 13px;
-    }
-    .contact small {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .12em;
-    }
-    .contact strong {
-      display: block;
-      overflow-wrap: anywhere;
-      color: #4c4d45;
-      font-size: 12px;
-      font-weight: 400;
-    }
-    a.contact:hover strong { color: var(--accent-dark); }
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      margin-top: 38px;
-      padding-top: 17px;
-      border-top: 1px solid var(--line);
-      color: #929187;
-      font-family: Georgia, serif;
-      font-size: 11px;
-      letter-spacing: .08em;
-    }
-    @media (max-width: 560px) {
-      body { padding: 16px 10px; }
-      .profile { gap: 18px; padding: 32px 0 27px; }
-      .portrait { width: 82px; height: 82px; flex-basis: 82px; font-size: 27px; }
-      .contacts { grid-template-columns: 1fr; }
-      footer { flex-direction: column; }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王英芷 Ying-Zhi Wang | 前端工程師 & 流程自動化 — 個人網頁履歷</title>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter 確保中英混排清晰優雅 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 QRCode.js 用於動態產生可掃描 QR Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        canvas: '#F8FAFC',
+                        card: '#FFFFFF',
+                        borderSubtle: '#E2E8F0',
+                        inkPrimary: '#0F172A',
+                        inkSecondary: '#475569',
+                        inkMuted: '#64748B',
+                        accent: '#2563EB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 基礎平滑捲動與字體渲染優化 */
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+
+        /* 編輯模式下的視覺提示 */
+        body.is-editing [contenteditable="true"] {
+            outline: 1.5px dashed #3B82F6;
+            outline-offset: 3px;
+            border-radius: 6px;
+            background-color: rgba(239, 246, 255, 0.55);
+            transition: all 0.2s ease;
+        }
+
+        body.is-editing [contenteditable="true"]:focus {
+            outline: 2px solid #2563EB;
+            background-color: #FFFFFF;
+        }
+
+        /* QR Code 容器置中與圓角微調 */
+        #qrcode-container img,
+        #qrcode-container canvas {
+            margin: 0 auto;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* 列印與匯出 A4 PDF 專屬最佳化樣式 */
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #0F172A !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .resume-card {
+                box-shadow: none !important;
+                border: 1px solid #CBD5E1 !important;
+                break-inside: avoid;
+                margin-bottom: 12px !important;
+                padding: 16px !important;
+            }
+            .print-grid-2 {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 12px !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: inherit !important;
+            }
+        }
+    </style>
 </head>
-<body>
-  <main class="card">
-    <div class="inner">
-      <header class="brand">
-        <span>PERSONAL PROFILE</span>
-        <span class="brand-mark">良</span>
-      </header>
+<body class="min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900">
 
-      <section class="profile">
-        <!-- 可將圓形縮寫替換為個人照片 -->
-        <div class="portrait" aria-label="Wafa Wang initials">WW</div>
-        <div>
-          <p class="eyebrow">HELLO, NICE TO MEET YOU</p>
-          <h1>Wafa Wang</h1>
-          <div class="role">個人名片　／　Personal Introduction</div>
+    <!-- 頂部功能操作列 (列印時自動隱藏) -->
+    <header class="no-print sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+            <!-- 左側品牌/錨點導覽 -->
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm tracking-tight">
+                    YW
+                </span>
+                <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600">
+                    <a href="#about" class="hover:text-slate-900 transition-colors">關於我</a>
+                    <a href="#skills" class="hover:text-slate-900 transition-colors">核心技術</a>
+                    <a href="#projects" class="hover:text-slate-900 transition-colors">精選作品</a>
+                    <a href="#experience" class="hover:text-slate-900 transition-colors">經歷與培訓</a>
+                </nav>
+            </div>
+
+            <!-- 右側面試實用工具按鈕群 -->
+            <div class="flex items-center gap-2">
+                <!-- 編輯模式切換 -->
+                <button id="toggle-edit-btn" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 active:scale-[0.99] transition-all cursor-pointer"
+                    title="點擊後可直接修改頁面上的任何文字">
+                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                    </svg>
+                    <span id="edit-btn-label">快速編輯文字</span>
+                </button>
+
+                <!-- 列印 / 匯出 PDF -->
+                <button onclick="window.print()" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.99] transition-all shadow-xs cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>匯出 PDF</span>
+                </button>
+            </div>
         </div>
-      </section>
-
-      <p class="intro">
-        你好，我是 Wafa Wang。<br>
-        喜歡簡單、自然且有質感的事物，也持續在生活與工作中探索新的可能。
-        期待透過交流認識不同的人，分享想法，讓每一次相遇都帶來新的靈感。
-      </p>
-
-      <section class="section">
-        <h2 class="section-heading">ABOUT ME　關於我</h2>
-        <div class="skills">
-          <span class="skill">簡約生活</span>
-          <span class="skill">創意探索</span>
-          <span class="skill">持續學習</span>
-          <span class="skill">溝通交流</span>
+        <!-- 編輯模式提示橫幅 -->
+        <div id="edit-banner" class="hidden bg-blue-600 text-white text-xs text-center py-1.5 px-4">
+            已開啟「即時編輯模式」：請直接點擊下方任何文字進行修改，完成後再點擊「結束編輯」或直接匯出 PDF。
         </div>
-      </section>
+    </header>
 
-      <section class="section">
-        <h2 class="section-heading">CONTACT　聯絡方式</h2>
-        <div class="contacts">
-          <a class="contact" href="mailto:yourname@example.com">
-            <span class="contact-symbol">✉</span>
-            <span><small>EMAIL</small><strong>yourname@example.com</strong></span>
-          </a>
-          <a class="contact" href="tel:+886900000000">
-            <span class="contact-symbol">＋</span>
-            <span><small>PHONE</small><strong>+886 900 000 000</strong></span>
-          </a>
-          <a class="contact" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
-            <span class="contact-symbol">in</span>
-            <span><small>LINKEDIN</small><strong>LinkedIn 個人頁面</strong></span>
-          </a>
-          <a class="contact" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
-            <span class="contact-symbol">◎</span>
-            <span><small>INSTAGRAM</small><strong>@your_account</strong></span>
-          </a>
+    <!-- 主要履歷內容區 -->
+    <main class="print-container max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6">
+
+        <!-- 1. 個人簡介與即時掃描 QR Code 雙欄卡片 -->
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            
+            <!-- 左側：個人核心名片 (佔 8 欄) -->
+            <div class="resume-card lg:col-span-8 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <!-- 狀態標籤與地點 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="editable">Open to Work · 積極求職中</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span class="editable">桃園市 / 雙北地區（可遠端協作）</span>
+                        </span>
+                    </div>
+
+                    <!-- 姓名與職稱 -->
+                    <div class="mb-4">
+                        <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                            <h1 class="editable text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">王英芷</h1>
+                            <span class="editable text-base sm:text-lg font-medium text-slate-500">Ying-Zhi Wang</span>
+                        </div>
+                        <p class="editable mt-1.5 text-sm sm:text-base font-semibold text-blue-600">
+                            前端工程師 Front-End Developer ｜ 數據與流程自動化
+                        </p>
+                    </div>
+
+                    <!-- 個人價值主張摘要 -->
+                    <p class="editable text-sm sm:text-[15px] leading-relaxed text-slate-600">
+                        具備荷蘭商半導體設備大廠供應鏈倉儲實務經驗，熟悉高精密物料控管、系統帳務邏輯與跨部門 SOP 協作。因熱衷於以技術解決重複性作業痛點，系統性轉職投入前端網頁開發（HTML5 / CSS3 / JavaScript / React）與 Python 數據自動化。擅長將複雜的業務流程轉化為直覺、高可用性的互動式網頁介面與自動化工具。
+                    </p>
+                </div>
+
+                <!-- 聯絡資訊與社群快速操作列 -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                    <!-- GitHub 連結 -->
+                    <a id="github-link" href="https://github.com/WafaWang" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                        </svg>
+                        <span class="editable">github.com/WafaWang</span>
+                    </a>
+
+                    <!-- 複製 Email 按鈕 -->
+                    <button id="copy-email-btn" type="button" data-email="wafawang.dev@example.com"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200/70 transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <span id="email-text" class="editable">wafawang.dev@example.com</span>
+                        <span class="no-print text-[11px] px-1.5 py-0.5 rounded bg-white text-slate-500 border border-slate-200">複製</span>
+                    </button>
+
+                    <!-- 快速跳轉作品集 -->
+                    <a href="#projects"
+                        class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-600 bg-blue-50/80 hover:bg-blue-100/80 transition-colors">
+                        <span>瀏覽作品集</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 右側：面試專用可掃描 QR Code 卡片 (佔 4 欄) -->
+            <div class="resume-card lg:col-span-4 bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 flex flex-col items-center justify-between text-center">
+                <div class="w-full">
+                    <div class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider uppercase text-slate-400 mb-1">
+                        <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path>
+                        </svg>
+                        <span>線上作品與履歷</span>
+                    </div>
+                    <h2 class="text-sm font-bold text-slate-800">掃描查看互動作品集</h2>
+                </div>
+
+                <!-- 動態生成的 QR Code 區塊 -->
+                <div class="my-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80 flex items-center justify-center">
+                    <div id="qrcode-container" class="w-[136px] h-[136px] flex items-center justify-center"></div>
+                </div>
+
+                <!-- 自訂網址與下載控制區 (列印時僅顯示網址文字) -->
+                <div class="w-full space-y-2">
+                    <p id="qr-display-url" class="text-[11px] font-mono text-slate-500 truncate px-2">
+                        https://github.com/WafaWang
+                    </p>
+                    <div class="no-print flex items-center gap-1.5">
+                        <input id="qr-url-input" type="url" placeholder="貼上你的部署網址更新 QR..."
+                            class="w-full text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 focus:outline-none focus:bg-white focus:border-blue-500 transition-colors" />
+                        <button id="download-qr-btn" type="button" title="下載 QR Code PNG 圖檔"
+                            class="shrink-0 p-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 個人核心優勢亮點 (3 個簡潔數據/特質方塊) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="resume-card bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-600">01</span>
+                    <h3 class="editable text-sm font-bold text-slate-900">跨域系統思維</h3>
+                </div>
+                <p class="editable text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                    具備大型外商供應鏈實戰背景，深刻理解系統資料流、帳務一致性與第一線作業痛點，能開發真正貼合使用者需求的產品。
+                </p>
+            </div>
+
+            <div class="resume-card bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-600">02</span>
+                    <h3 class="editable text-sm font-bold text-slate-900">敏捷獨立開發</h3>
+                </div>
+                <p class="editable text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                    能從 0 到 1 獨立架構響應式前端互動網頁，並運用 Python 編寫自動化腳本，將繁瑣的報表比對與數據整理效率最大化。
+                </p>
+            </div>
+
+            <div class="resume-card bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-600">03</span>
+                    <h3 class="editable text-sm font-bold text-slate-900">高度自律與執行力</h3>
+                </div>
+                <p class="editable text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                    在職期間持續透過六角學院課程、LeetCode 演算法練習與 GitHub 開源專案穩定迭代技術棧，兼具嚴謹品管習慣與快速學習力。
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. 核心技術與工具 (分類標籤) -->
+        <section id="skills" class="resume-card bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <span class="w-1.5 h-5 rounded-full bg-blue-600"></span>
+                    <span>核心技術與工具 Core Skills</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 類別 A: 前端開發 -->
+                <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Front-End Development</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">HTML5 / 語意化標籤</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">CSS3 / Tailwind CSS</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">JavaScript (ES6+)</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">React 元件化開發</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">RWD 響應式網頁設計</span>
+                    </div>
+                </div>
+
+                <!-- 類別 B: 數據與自動化 -->
+                <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Data & Automation</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50/70 text-blue-900 border border-blue-200/60">Python</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50/70 text-blue-900 border border-blue-200/60">Google Colab</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50/70 text-blue-900 border border-blue-200/60">資料清理與自動化腳本</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50/70 text-blue-900 border border-blue-200/60">基礎數據視覺化</span>
+                    </div>
+                </div>
+
+                <!-- 類別 C: 開發工具與領域知識 -->
+                <div>
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Tools & Domain Workflow</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">Git / GitHub 版本控制</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">Notion 專案與知識庫</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">ERP / WMS 系統邏輯</span>
+                        <span class="editable px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-800 border border-slate-200/60">SOP 流程標準化</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 精選作品集 (支援分類篩選與外連預覽) -->
+        <section id="projects" class="resume-card bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-blue-600"></span>
+                        <span>精選作品集 Featured Projects</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 mt-1">點擊卡片按鈕可直接檢視線上 Demo 或 GitHub 原始碼</p>
+                </div>
+
+                <!-- 作品集分類篩選器 (列印時隱藏) -->
+                <div class="no-print inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/60 self-start">
+                    <button type="button" data-filter="all"
+                        class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-2xs transition-all cursor-pointer">
+                        全部作品
+                    </button>
+                    <button type="button" data-filter="frontend"
+                        class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                        前端互動網頁
+                    </button>
+                    <button type="button" data-filter="data"
+                        class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">
+                        數據與工具
+                    </button>
+                </div>
+            </div>
+
+            <!-- 作品卡片網格 -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                
+                <!-- 作品 1 -->
+                <article data-category="frontend"
+                    class="project-item group rounded-xl border border-slate-200 bg-slate-50/40 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-blue-100/80 text-blue-700">前端互動網頁</span>
+                            <span class="text-xs font-mono text-slate-400">2026</span>
+                        </div>
+                        <h3 class="editable text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2">
+                            歷代智慧型手機演進互動指南
+                        </h3>
+                        <p class="editable text-xs sm:text-[13px] leading-relaxed text-slate-600 mb-4">
+                            純前端互動式產品圖鑑，採用極簡卡片式資訊架構與高對比排版。整合無縫循環動態預覽與版本篩選，大幅降低新手比較硬體規格與系統演進的閱讀門檻。
+                        </p>
+                    </div>
+
+                    <div>
+                        <!-- 技術標籤 -->
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">HTML5</span>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">CSS3</span>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">JavaScript</span>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">UI/UX</span>
+                        </div>
+
+                        <!-- 連結操作區 -->
+                        <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="https://wafawang.github.io" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 transition-colors">
+                                <span>Live Demo</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/WafaWang" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-900 transition-colors">
+                                <span>GitHub 原始碼</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 作品 2 -->
+                <article data-category="frontend"
+                    class="project-item group rounded-xl border border-slate-200 bg-slate-50/40 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-blue-100/80 text-blue-700">前端互動網頁</span>
+                            <span class="text-xs font-mono text-slate-400">2026</span>
+                        </div>
+                        <h3 class="editable text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2">
+                            星座命盤與類別互動分析工具
+                        </h3>
+                        <p class="editable text-xs sm:text-[13px] leading-relaxed text-slate-600 mb-4">
+                            單檔純前端應用，結合出生日期時間動態運算、結構化多維度分析與響應式資料卡片。支援手機端流暢操作與結果即時切換，展現細膩的狀態管理邏輯。
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">JavaScript (ES6)</span>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">演算法邏輯</span>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">RWD</span>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="https://wafawang.github.io" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 transition-colors">
+                                <span>Live Demo</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/WafaWang" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-900 transition-colors">
+                                <span>GitHub 原始碼</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 作品 3 -->
+                <article data-category="data"
+                    class="project-item group rounded-xl border border-slate-200 bg-slate-50/40 hover:bg-white hover:border-blue-300 hover:shadow-md transition-all p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-emerald-100/80 text-emerald-700">數據與工具</span>
+                            <span class="text-xs font-mono text-slate-400">2025</span>
+                        </div>
+                        <h3 class="editable text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-2">
+                            倉儲作業數據自動化與效能看板
+                        </h3>
+                        <p class="editable text-xs sm:text-[13px] leading-relaxed text-slate-600 mb-4">
+                            針對日常進出貨明細與庫存盤點報表痛點，運用 Python 與 Google Colab 開發自動化清理與異常比對腳本，取代繁瑣人工核對並產出視覺化週轉率圖表。
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">Python</span>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">Google Colab</span>
+                            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">流程自動化</span>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200/70 flex items-center justify-between gap-2 text-xs font-semibold">
+                            <a href="https://github.com/WafaWang" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 transition-colors">
+                                <span>Colab 筆記本</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/WafaWang" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1 text-slate-500 hover:text-slate-900 transition-colors">
+                                <span>GitHub 原始碼</span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 5. 工作經歷與專業培訓時間軸 -->
+        <section id="experience" class="resume-card bg-white rounded-2xl border border-slate-200/90 shadow-xs p-6 sm:p-7">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 mb-6">
+                <span class="w-1.5 h-5 rounded-full bg-blue-600"></span>
+                <span>經歷與專業培訓 Experience & Training</span>
+            </h2>
+
+            <div class="relative border-l-2 border-slate-200 ml-2.5 space-y-8">
+                
+                <!-- 經歷項目 1: 專業資訊與前端培訓 -->
+                <div class="relative pl-6">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-blue-50"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                        <h3 class="editable text-base font-bold text-slate-900">專業資訊與前端工程培訓</h3>
+                        <span class="editable text-xs font-mono font-medium px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 self-start sm:self-auto">
+                            2025 – 2026
+                        </span>
+                    </div>
+                    <p class="editable text-xs sm:text-sm font-medium text-slate-500 mb-2.5">
+                        六角學院 (HexSchool) JavaScript / React 培訓 & 大數智能教育專案實作
+                    </p>
+                    <ul class="space-y-1.5 text-xs sm:text-[13.5px] text-slate-600 list-disc list-inside leading-relaxed">
+                        <li class="editable">系統性掌握現代前端開發核心（JavaScript ES6+ 非同步處理、DOM 操作、React 元件狀態管理與 RWD 響應式切版）。</li>
+                        <li class="editable">參與實戰專案開發與程式碼審查（Code Review），建立良好的 Git 分支管理與模組化開發習慣。</li>
+                        <li class="editable">持續進行 LeetCode 資料結構與演算法練習，強化程式邏輯拆解與問題解決能力。</li>
+                    </ul>
+                </div>
+
+                <!-- 經歷項目 2: 外商倉儲專員 -->
+                <div class="relative pl-6">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-300 ring-4 ring-slate-50"></span>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1.5">
+                        <h3 class="editable text-base font-bold text-slate-900">倉儲專員 Warehouse Specialist</h3>
+                        <span class="editable text-xs font-mono font-medium px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 self-start sm:self-auto">
+                            2024.07 – 2026.10
+                        </span>
+                    </div>
+                    <p class="editable text-xs sm:text-sm font-medium text-slate-500 mb-2.5">
+                        荷蘭商半導體設備大廠（派遣）｜ 供應鏈與物料營運部門
+                    </p>
+                    <ul class="space-y-1.5 text-xs sm:text-[13.5px] text-slate-600 list-disc list-inside leading-relaxed">
+                        <li class="editable">負責高精密半導體設備零組件之收料檢驗、儲位規劃、系統帳務過帳與準時配送，維持高水準庫存帳實一致率。</li>
+                        <li class="editable">跨部門協調工程師、採購與物流團隊處理急件與異常排查，在嚴格的國際安全與品質規範（SOP）下確保作業零失誤。</li>
+                        <li class="editable">主動發掘日常表單核對痛點，結合 Python 數據處理思維優化資訊整理流程，成為跨足軟體開發的核心動力。</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾與互動提示 Toast -->
+    <footer class="no-print border-t border-slate-200/80 bg-white py-6 mt-6">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <p>© <span id="current-year">2026</span> 王英芷 Ying-Zhi Wang · 網頁版個人履歷</p>
+            <p>支援桌機、平板、手機掃描瀏覽與 A4 PDF 匯出</p>
         </div>
-      </section>
+    </footer>
 
-      <footer>
-        <span>Wafa Wang</span>
-        <span>Simple things, meaningful moments.</span>
-      </footer>
+    <!-- 輕量級浮動訊息通知 (取代 alert) -->
+    <div id="toast"
+        class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message">操作成功</span>
     </div>
-  </main>
+
+    <!-- 互動邏輯腳本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 自動更新頁尾年份
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 2. 浮動 Toast 提示函式
+            const toastEl = document.getElementById('toast');
+            const toastMsgEl = document.getElementById('toast-message');
+            let toastTimer = null;
+
+            function showToast(message) {
+                if (!toastEl || !toastMsgEl) return;
+                toastMsgEl.textContent = message;
+                toastEl.classList.remove('opacity-0', 'translate-y-2');
+                toastEl.classList.add('opacity-100', 'translate-y-0');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('opacity-100', 'translate-y-0');
+                    toastEl.classList.add('opacity-0', 'translate-y-2');
+                }, 2600);
+            }
+
+            // 3. 動態 QR Code 生成與自訂更新模組
+            const qrContainer = document.getElementById('qrcode-container');
+            const qrUrlInput = document.getElementById('qr-url-input');
+            const qrDisplayUrl = document.getElementById('qr-display-url');
+            const downloadQrBtn = document.getElementById('download-qr-btn');
+
+            // 決定預設 QR 網址：若已部署在正式網域則用當前網址，若為本機預覽則預設指向 GitHub 主頁
+            const isLocalOrBlob = window.location.protocol === 'file:' ||
+                                  window.location.protocol === 'blob:' ||
+                                  window.location.hostname === 'localhost' ||
+                                  window.location.hostname === '127.0.0.1' ||
+                                  window.location.hostname === '';
+            const defaultTargetUrl = isLocalOrBlob ? 'https://github.com/WafaWang' : window.location.href;
+
+            function renderQRCode(targetUrl) {
+                if (!qrContainer) return;
+                const cleanUrl = (targetUrl || '').trim() || defaultTargetUrl;
+                qrContainer.innerHTML = '';
+                qrDisplayUrl.textContent = cleanUrl;
+
+                try {
+                    if (typeof QRCode !== 'undefined') {
+                        new QRCode(qrContainer, {
+                            text: cleanUrl,
+                            width: 128,
+                            height: 128,
+                            colorDark: '#0F172A',
+                            colorLight: '#F8FAFC',
+                            correctLevel: QRCode.CorrectLevel.M
+                        });
+                    } else {
+                        throw new Error('QRCode library not loaded');
+                    }
+                } catch (err) {
+                    // 備用 SVG 示意圖（離線無 CDN 時的優雅降級）
+                    qrContainer.innerHTML = `
+                        <svg class="w-28 h-28 text-slate-800" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm8-2h6v6h-6V3zm2 2v2h2V5h-2zM3 13h6v6H3v-6zm2 2v2h2v-2H5zm13-2h3v2h-3v-2zm-5 0h2v3h-2v-3zm2 3h3v3h-3v-3zm3 3h3v2h-3v-2zm-5 0h2v2h-2v-2z"/>
+                        </svg>
+                    `;
+                }
+            }
+
+            // 初始化生成預設 QR Code
+            renderQRCode(defaultTargetUrl);
+
+            // 監聽輸入框即時更新 QR Code
+            if (qrUrlInput) {
+                qrUrlInput.addEventListener('input', (e) => {
+                    const val = e.target.value.trim();
+                    renderQRCode(val || defaultTargetUrl);
+                });
+            }
+
+            // 下載 QR Code 為 PNG 圖片（方便印在紙本履歷或名片上）
+            if (downloadQrBtn) {
+                downloadQrBtn.addEventListener('click', () => {
+                    const canvas = qrContainer.querySelector('canvas');
+                    const img = qrContainer.querySelector('img');
+                    let dataUrl = '';
+
+                    if (canvas) {
+                        dataUrl = canvas.toDataURL('image/png');
+                    } else if (img && img.src) {
+                        dataUrl = img.src;
+                    }
+
+                    if (dataUrl) {
+                        const link = document.createElement('a');
+                        link.download = 'resume-qrcode.png';
+                        link.href = dataUrl;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        showToast('已下載 QR Code 圖片 (resume-qrcode.png)');
+                    } else {
+                        showToast('目前無法匯出圖片，請確認網址格式');
+                    }
+                });
+            }
+
+            // 4. 複製聯絡信箱功能（相容 iframe 環境）
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const emailTextEl = document.getElementById('email-text');
+
+            if (copyEmailBtn && emailTextEl) {
+                copyEmailBtn.addEventListener('click', (e) => {
+                    // 若正在編輯模式下點擊文字，不觸發複製以便修改信箱
+                    if (document.body.classList.contains('is-editing')) return;
+
+                    const emailToCopy = emailTextEl.textContent.trim();
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = emailToCopy;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+
+                    try {
+                        document.execCommand('copy');
+                        showToast(`已複製聯絡信箱：${emailToCopy}`);
+                    } catch (err) {
+                        showToast('複製失敗，請手動選取信箱複製');
+                    } finally {
+                        document.body.removeChild(tempInput);
+                    }
+                });
+            }
+
+            // 5. 作品集分類篩選互動
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const projectItems = document.querySelectorAll('.project-item');
+
+            filterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const selectedFilter = btn.getAttribute('data-filter');
+
+                    // 更新按鈕外觀狀態
+                    filterBtns.forEach((b) => {
+                        b.classList.remove('active', 'bg-white', 'text-slate-900', 'font-semibold', 'shadow-2xs');
+                        b.classList.add('text-slate-600', 'font-medium');
+                    });
+                    btn.classList.add('active', 'bg-white', 'text-slate-900', 'font-semibold', 'shadow-2xs');
+                    btn.classList.remove('text-slate-600', 'font-medium');
+
+                    // 篩選顯示對應卡片
+                    projectItems.forEach((item) => {
+                        const category = item.getAttribute('data-category');
+                        if (selectedFilter === 'all' || category === selectedFilter) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 6. 快速編輯文字模式切换 (方便面試前微調內容與客製化)
+            const toggleEditBtn = document.getElementById('toggle-edit-btn');
+            const editBtnLabel = document.getElementById('edit-btn-label');
+            const editBanner = document.getElementById('edit-banner');
+            const editableElements = document.querySelectorAll('.editable');
+            let isEditing = false;
+
+            if (toggleEditBtn) {
+                toggleEditBtn.addEventListener('click', () => {
+                    isEditing = !isEditing;
+                    document.body.classList.toggle('is-editing', isEditing);
+
+                    editableElements.forEach((el) => {
+                        el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+                    });
+
+                    if (isEditing) {
+                        editBtnLabel.textContent = '完成編輯';
+                        toggleEditBtn.classList.add('border-blue-500', 'text-blue-600', 'bg-blue-50');
+                        editBanner.classList.remove('hidden');
+                        showToast('已進入編輯模式，可直接點擊修改履歷文字');
+                    } else {
+                        editBtnLabel.textContent = '快速編輯文字';
+                        toggleEditBtn.classList.remove('border-blue-500', 'text-blue-600', 'bg-blue-50');
+                        editBanner.classList.add('hidden');
+                        showToast('已儲存目前畫面修改');
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>
