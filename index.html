@@ -1,1 +1,253 @@
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1e9">
+  <title>Wafa Wang｜個人名片</title>
+  <style>
+    :root {
+      --paper: #f4f1e9;
+      --card: #fbfaf6;
+      --ink: #34352f;
+      --muted: #77776d;
+      --line: #dedbd1;
+      --accent: #8b927d;
+      --accent-dark: #626b56;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 36px 18px;
+      display: grid;
+      place-items: center;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    }
+    .card {
+      width: min(100%, 720px);
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 36px rgba(65, 60, 45, .06);
+    }
+    .inner { padding: clamp(28px, 6vw, 58px); }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .2em;
+    }
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      background: #a34c3e;
+      color: #fffaf1;
+      font-family: Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 0;
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 42px 0 34px;
+    }
+    .portrait {
+      width: 112px;
+      height: 112px;
+      flex: 0 0 112px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e8e5da;
+      color: var(--accent-dark);
+      font-family: Georgia, serif;
+      font-size: 34px;
+      letter-spacing: -.06em;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent-dark);
+      font-size: 11px;
+      letter-spacing: .2em;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Noto Serif TC", "Songti TC", serif;
+      font-size: clamp(34px, 7vw, 48px);
+      font-weight: 400;
+      letter-spacing: .025em;
+    }
+    .role {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+    .intro {
+      max-width: 570px;
+      margin: 0;
+      color: #626258;
+      font-size: 14px;
+      line-height: 2.1;
+      letter-spacing: .035em;
+    }
+    .section {
+      margin-top: 36px;
+      padding-top: 23px;
+      border-top: 1px solid var(--line);
+    }
+    .section-heading {
+      margin: 0 0 17px;
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .2em;
+    }
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .skill {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      color: #66675e;
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    .contacts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 28px;
+    }
+    .contact {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+      padding: 14px 0;
+      border-bottom: 1px solid #e9e6de;
+      color: inherit;
+      text-decoration: none;
+    }
+    .contact-symbol {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--accent-dark);
+      font-family: Georgia, serif;
+      font-size: 13px;
+    }
+    .contact small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .12em;
+    }
+    .contact strong {
+      display: block;
+      overflow-wrap: anywhere;
+      color: #4c4d45;
+      font-size: 12px;
+      font-weight: 400;
+    }
+    a.contact:hover strong { color: var(--accent-dark); }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 38px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+      color: #929187;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: .08em;
+    }
+    @media (max-width: 560px) {
+      body { padding: 16px 10px; }
+      .profile { gap: 18px; padding: 32px 0 27px; }
+      .portrait { width: 82px; height: 82px; flex-basis: 82px; font-size: 27px; }
+      .contacts { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="inner">
+      <header class="brand">
+        <span>PERSONAL PROFILE</span>
+        <span class="brand-mark">良</span>
+      </header>
+
+      <section class="profile">
+        <!-- 可將圓形縮寫替換為個人照片 -->
+        <div class="portrait" aria-label="Wafa Wang initials">WW</div>
+        <div>
+          <p class="eyebrow">HELLO, NICE TO MEET YOU</p>
+          <h1>Wafa Wang</h1>
+          <div class="role">個人名片　／　Personal Introduction</div>
+        </div>
+      </section>
+
+      <p class="intro">
+        你好，我是 Wafa Wang。<br>
+        喜歡簡單、自然且有質感的事物，也持續在生活與工作中探索新的可能。
+        期待透過交流認識不同的人，分享想法，讓每一次相遇都帶來新的靈感。
+      </p>
+
+      <section class="section">
+        <h2 class="section-heading">ABOUT ME　關於我</h2>
+        <div class="skills">
+          <span class="skill">簡約生活</span>
+          <span class="skill">創意探索</span>
+          <span class="skill">持續學習</span>
+          <span class="skill">溝通交流</span>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-heading">CONTACT　聯絡方式</h2>
+        <div class="contacts">
+          <a class="contact" href="mailto:yourname@example.com">
+            <span class="contact-symbol">✉</span>
+            <span><small>EMAIL</small><strong>yourname@example.com</strong></span>
+          </a>
+          <a class="contact" href="tel:+886900000000">
+            <span class="contact-symbol">＋</span>
+            <span><small>PHONE</small><strong>+886 900 000 000</strong></span>
+          </a>
+          <a class="contact" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-symbol">in</span>
+            <span><small>LINKEDIN</small><strong>LinkedIn 個人頁面</strong></span>
+          </a>
+          <a class="contact" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-symbol">◎</span>
+            <span><small>INSTAGRAM</small><strong>@your_account</strong></span>
+          </a>
+        </div>
+      </section>
+
+      <footer>
+        <span>Wafa Wang</span>
+        <span>Simple things, meaningful moments.</span>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
